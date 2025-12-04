@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syntracore - Premium Hosting</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #00a2ff;
+            --secondary-blue: #64c8ff;
+            --dark-blue: #0a1628;
+            --medium-blue: #1a2942;
+            --light-blue: #e0f2ff;
+            --accent-blue: #0080ff;
+            --gradient: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 50%, #0d1b2a 100%);
+            color: var(--light-blue);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Custom Blue Emojis */
+        .custom-emoji {
+            display: inline-block;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(100, 200, 255, 0.5));
+        }
+
+        /* Snowflakes Animation */
+        @keyframes snowfall {
+            0% {
+                top: -10%;
+                opacity: 1;
+                transform: translateX(0);
+            }
+            100% {
+                top: 100%;
+                opacity: 0.3;
+                transform: translateX(20px);
+            }
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -10%;
+            color: rgba(100, 200, 255, 0.4);
+            font-size: 1em;
+            animation: snowfall linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 22, 40, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(100, 200, 255, 0.2);
+            z-index: 1000;
+            box-shadow: 0 4px 30px rgba(0, 162, 255, 0.1);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(0); }
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+            filter: drop-shadow(0 0 20px rgba(100, 200, 255, 0.6));
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(100, 200, 255, 0.6)); }
+            50% { filter: drop-shadow(0 0 30px rgba(100, 200, 255, 1)); }
+        }
+
+        .brand-name {
+            font-size: 28px;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(100, 200, 255, 0.5);
+        }
+
+        nav {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #b8d8ef;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary-blue);
+            text-shadow: 0 0 10px rgba(100, 200, 255, 0.8);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .register-btn {
+            padding: 12px 30px;
+            background: var(--gradient);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(0, 162, 255, 0.4);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(0, 162, 255, 0.6);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 100px;
+            padding: 100px 5% 80px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--secondary-blue), var(--primary-blue), var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { filter: brightness(1) drop-shadow(0 0 20px rgba(100, 200, 255, 0.3)); }
+            50% { filter: brightness(1.3) drop-shadow(0 0 30px rgba(100, 200, 255, 0.6)); }
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #b8d8ef;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .console-demo {
+            max-width: 700px;
+            margin: 50px auto;
+            background: rgba(15, 25, 45, 0.9);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(100, 200, 255, 0.3);
+            box-shadow: 0 8px 40px rgba(0, 162, 255, 0.2);
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .console-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .console-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+
+        .console-content {
+            font-family: 'Courier New', monospace;
+            color: #4ecca3;
+            text-align: left;
+        }
+
+        .console-line {
+            margin: 8px 0;
+            opacity: 0;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        .console-line:nth-child(1) { animation-delay: 0.2s; }
+        .console-line:nth-child(2) { animation-delay: 0.4s; }
+        .console-line:nth-child(3) { animation-delay: 0.6s; }
+        .console-line:nth-child(4) { animation-delay: 0.8s; }
+        .console-line:nth-child(5) { animation-delay: 1s; }
+        .console-line:nth-child(6) { animation-delay: 1.2s; }
+        .console-line:nth-child(7) { animation-delay: 1.4s; }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .checkmark { color: #4ecca3; }
+        .arrow { color: var(--secondary-blue); }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 16px 40px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 25px rgba(0, 162, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 35px rgba(0, 162, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--secondary-blue);
+            border: 2px solid var(--secondary-blue);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(100, 200, 255, 0.1);
+            box-shadow: 0 4px 20px rgba(100, 200, 255, 0.3);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 60px;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--secondary-blue);
+            text-shadow: 0 0 20px rgba(100, 200, 255, 0.5);
+        }
+
+        .stat-label {
+            color: #b8d8ef;
+            margin-top: 5px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 5%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 48px;
+            margin-bottom: 60px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .section-title .highlight {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(15, 25, 45, 0.6);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(100, 200, 255, 0.2);
+            transition: all 0.4s;
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        .feature-card:nth-child(4) { animation-delay: 0.4s; }
+        .feature-card:nth-child(5) { animation-delay: 0.5s; }
+        .feature-card:nth-child(6) { animation-delay: 0.6s; }
+        .feature-card:nth-child(7) { animation-delay: 0.7s; }
+        .feature-card:nth-child(8) { animation-delay: 0.8s; }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(100, 200, 255, 0.5);
+            box-shadow: 0 15px 50px rgba(0, 162, 255, 0.3);
+            background: rgba(15, 25, 45, 0.8);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px rgba(100, 200, 255, 0.6));
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--secondary-blue);
+        }
+
+        .feature-card p {
+            color: #b8d8ef;
+            line-height: 1.6;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 100px 5%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: rgba(15, 25, 45, 0.6);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(100, 200, 255, 0.2);
+            transition: all 0.4s;
+            backdrop-filter: blur(10px);
+            position: relative;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .pricing-card:nth-child(1) { animation-delay: 0.1s; }
+        .pricing-card:nth-child(2) { animation-delay: 0.2s; }
+        .pricing-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .pricing-card.popular {
+            border: 2px solid var(--primary-blue);
+            transform: scale(1.05);
+            box-shadow: 0 15px 50px rgba(0, 162, 255, 0.4);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0, 162, 255, 0.4);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient);
+            padding: 8px 25px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(0, 162, 255, 0.5);
+        }
+
+        .pricing-card h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: var(--secondary-blue);
+        }
+
+        .price {
+            font-size: 48px;
+            font-weight: 700;
+            margin: 20px 0;
+            color: var(--light-blue);
+        }
+
+        .price span {
+            font-size: 20px;
+            color: #b8d8ef;
+        }
+
+        .pricing-card p {
+            color: #b8d8ef;
+            margin-bottom: 30px;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .features-list li {
+            padding: 12px 0;
+            color: #b8d8ef;
+            border-bottom: 1px solid rgba(100, 200, 255, 0.1);
+        }
+
+        .features-list li:before {
+            content: "✓";
+            color: #4ecca3;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 5%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: rgba(15, 25, 45, 0.6);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid rgba(100, 200, 255, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .testimonial-card:nth-child(1) { animation-delay: 0.1s; }
+        .testimonial-card:nth-child(2) { animation-delay: 0.2s; }
+        .testimonial-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 162, 255, 0.3);
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 20px;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .testimonial-text {
+            color: #b8d8ef;
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+        }
+
+        .author-info h4 {
+            color: var(--secondary-blue);
+            margin-bottom: 3px;
+        }
+
+        .author-info p {
+            color: #8ba8c0;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 22, 40, 0.9);
+            padding: 60px 5% 30px;
+            border-top: 1px solid rgba(100, 200, 255, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .footer-column h3 {
+            color: var(--secondary-blue);
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #b8d8ef;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--secondary-blue);
+            text-shadow: 0 0 10px rgba(100, 200, 255, 0.8);
+        }
+
+        .contact-info {
+            color: #b8d8ef;
+            line-height: 1.6;
+        }
+
+        .contact-info i {
+            color: var(--secondary-blue);
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(100, 200, 255, 0.1);
+            color: #8ba8c0;
+            font-size: 14px;
+        }
+
+        .footer-bottom a {
+            color: var(--secondary-blue);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-bottom a:hover {
+            text-shadow: 0 0 10px rgba(100, 200, 255, 0.8);
+        }
+
+        /* Floating particles animation */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(100, 200, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Scroll animation */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--secondary-blue);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 42px; }
+            .stats { flex-direction: column; gap: 30px; }
+            .cta-buttons { flex-direction: column; }
+            nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .section-title { font-size: 36px; }
+            .footer-content { grid-template-columns: 1fr; }
+        }
+
+        /* Mobile menu open state */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-menu a {
+            color: #b8d8ef;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--secondary-blue);
+            text-shadow: 0 0 10px rgba(100, 200, 255, 0.8);
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: none;
+            border: none;
+            color: var(--secondary-blue);
+            font-size: 28px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <!-- Snowflakes -->
+    <div id="snowflakes"></div>
+
+    <!-- Floating particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <img src="https://raw.githubusercontent.com/SyntraCore69/images/refs/heads/main/logo.png" alt="Syntracore Logo" class="logo">
+            <span class="brand-name">Syntracore</span>
+        </div>
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#servers">Servers</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#testimonials">Testimonials</a>
+        </nav>
+        <a href="https://discord.com/oauth2/authorize?client_id=1444739246559858769&response_type=code&redirect_uri=https%3A%2F%2Fdash.syntracore.qzz.io%2F&scope=identify+email" class="register-btn">Register</a>
+        <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#features">Features</a>
+        <a href="#servers">Servers</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="https://discord.com/oauth2/authorize?client_id=1444739246559858769&response_type=code&redirect_uri=https%3A%2F%2Fdash.syntracore.qzz.io%2F&scope=identify+email" class="register-btn">Register</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>High-Performance<br><span class="highlight">Game Hosting</span> Made Simple</h1>
+        <p>Launch your game server in seconds with our optimized hosting platform. Low latency, high performance, 24/7 support.</p>
+        
+        <div class="console-demo">
+            <div class="console-header">
+                <div class="console-dot dot-red"></div>
+                <div class="console-dot dot-yellow"></div>
+                <div class="console-dot dot-green"></div>
+            </div>
+            <div class="console-content">
+                <div class="console-line"><span class="checkmark">✓</span> Server initialized</div>
+                <div class="console-line"><span class="checkmark">✓</span> Loading server resources</div>
+                <div class="console-line"><span class="checkmark">✓</span> Configuring server settings</div>
+                <div class="console-line"><span class="checkmark">✓</span> DDoS protection enabled</div>
+                <div class="console-line"><span class="checkmark">✓</span> Server optimization complete</div>
+                <div class="console-line"><span class="checkmark">✓</span> Connection established</div>
+                <div class="console-line"><span class="arrow">➜</span> Server running - Ready for players</div>
+            </div>
+        </div>
+
+        <div class="cta-buttons">
+            <a href="https://discord.com/oauth2/authorize?client_id=1444739246559858769&response_type=code&redirect_uri=https%3A%2F%2Fdash.syntracore.qzz.io%2F&scope=identify+email" class="btn-primary">Start Today</a>
+            <a href="#pricing" class="btn-secondary">View Plans</a>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">99.9%</div>
+                <div class="stat-label">Uptime</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5ms</div>
+                <div class="stat-label">Low Latency</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Support</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title"><span class="highlight">Premium Features</span> for Serious Gamers</h2>
+        <div class="features-grid">
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon custom-emoji">🚀</div>
+                <h3>High-Performance Hardware</h3>
+                <p>Powered by the latest AMD & Intel CPUs with NVMe SSDs for maximum speed and responsiveness.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon custom-emoji">🌐</div>
+                <h3>Low Latency Network</h3>
+                <p>Global server locations ensure minimal ping and a smooth gaming experience for players worldwide.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon custom-emoji">🛡️</div>
+                <h3>DDoS Protection</h3>
+                <p>Advanced protection systems keep your servers safe from attacks and ensure uninterrupted gameplay.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon custom-emoji">⚡</div>
+                <h3>One-Click Deployment</h3>
+                <p>Launch your game server in seconds with our easy-to-use control panel and pre-configured templates.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon custom-emoji">📊</div>
+                <h3>Scalable Resources</h3>
+                <p>Easily upgrade your server resources as your player base grows, without any downtime.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon custom-emoji">🔧</div>
+                <h3>Full Admin Access</h3>
+                <p>Complete control over your server with root access, custom mods, and configuration options.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon custom-emoji">💾</div>
+                <h3>Automatic Backups</h3>
+                <p>Your servers are automatically backed up daily with instant restore capabilities.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon custom-emoji">👥</div>
+                <h3>Unlimited Players</h3>
+                <p>Host as many players as your game allows with our flexible plans designed for communities of all sizes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servers Section -->
+    <section class="features" id="servers">
+        <h2 class="section-title">Supported <span class="highlight">Games & Platforms</span></h2>
+        <div class="features-grid">
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon custom-emoji">⛏️</div>
+                <h3>Minecraft</h3>
+                <p>Host your Minecraft server with support for Java, Bedrock, modpacks, and custom plugins.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon custom-emoji">🏚️</div>
+                <h3>Rust</h3>
+                <p>High-performance Rust servers with mod support and custom configurations for your survival gameplay.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon custom-emoji">🎯</div>
+                <h3>Counter-Strike 2</h3>
+                <p>Premium CS2 servers with ultra-low latency and support for competitive and casual gameplay.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon custom-emoji">🐍</div>
+                <h3>Python</h3>
+                <p>Host Python applications, bots, and backends with full package management and deployment support.</p>
+            </div>
+            <div class="feature-card animate-on-scroll">
+                <div class="feature-icon custom-emoji">📦</div>
+                <h3>Node.js</h3>
+                <p>Deploy Node.js applications, Discord bots, and web services with automatic scaling capabilities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <h2 class="section-title">Simple, <span class="highlight">Transparent Pricing</span></h2>
+        <p style="text-align: center; color: #b8d8ef; margin-bottom: 50px; font-size: 18px;">Choose the plan that fits your needs. All plans include 24/7 server uptime, DDoS protection, and our game-ready control panel.</p>
+        <div class="pricing-grid">
+            <div class="pricing-card animate-on-scroll">
+                <h3>Starter</h3>
+                <div class="price">$4.99<span>/month</span></div>
+                <p>Perfect for small gaming communities</p>
+                <ul class="features-list">
+                    <li>2GB RAM</li>
+                    <li>1 vCPU Core</li>
+                    <li>30GB SSD Storage</li>
+                    <li>1 Game Server</li>
+                    <li>Basic DDoS Protection</li>
+                    <li>Community Support</li>
+                </ul>
+                <a href="https://discord.com/oauth2/authorize?client_id=1444739246559858769&response_type=code&redirect_uri=https%3A%2F%2Fdash.syntracore.qzz.io%2F&scope=identify+email" class="btn-primary" style="width: 100%; text-align: center;">Start Today</a>
+            </div>
+
+            <div class="pricing-card popular animate-on-scroll">
+                <div class="popular-badge">Most Popular</div>
+                <h3>Premium</h3>
+                <div class="price">$14.99<span>/month</span></div>
+                <p>Ideal for growing communities</p>
+                <ul class="features-list">
+                    <li>8GB RAM</li>
+                    <li>4 vCPU Cores</li>
+                    <li>100GB NVMe Storage</li>
+                    <li>3 Game Servers</li>
+                    <li>Advanced DDoS Protection</li>
+                    <li>24/7 Priority Support</li>
+                    <li>Automatic Backups</li>
+                    <li>Custom Domain</li>
+                </ul>
+                <a href="https://discord.com/oauth2/authorize?client_id=1444739246559858769&response_type=code&redirect_uri=https%3A%2F%2Fdash.syntracore.qzz.io%2F&scope=identify+email" class="btn-primary" style="width: 100%; text-align: center;">Start Today</a>
+            </div>
+
+            <div class="pricing-card animate-on-scroll">
+                <h3>Ultimate</h3>
+                <div class="price">$29.99<span>/month</span></div>
+                <p>For professional gaming communities</p>
+                <ul class="features-list">
+                    <li>16GB RAM</li>
+                    <li>8 vCPU Cores</li>
+                    <li>250GB NVMe Storage</li>
+                    <li>Unlimited Game Servers</li>
+                    <li>Enterprise DDoS Protection</li>
+                    <li>24/7 VIP Support</li>
+                    <li>Hourly Backups</li>
+                    <li>Custom Domain</li>
+                    <li>API Access</li>
+                    <li>Dedicated IP Address</li>
+                </ul>
+                <a href="https://discord.com/oauth2/authorize?client_id=1444739246559858769&response_type=code&redirect_uri=https%3A%2F%2Fdash.syntracore.qzz.io%2F&scope=identify+email" class="btn-primary" style="width: 100%; text-align: center;">Start Today</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <h2 class="section-title">Trusted by <span class="highlight">Gaming Communities</span></h2>
+        <p style="text-align: center; color: #b8d8ef; margin-bottom: 50px; font-size: 18px;">Join thousands of satisfied gamers who have chosen our hosting services for their communities.</p>
+        <div class="testimonials-grid">
+            <div class="testimonial-card animate-on-scroll">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"Syntracore has transformed our Minecraft community. The servers are incredibly fast and the control panel makes management a breeze. Their support team is responsive and actually understands gaming!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar"></div>
+                    <div class="author-info">
+                        <h4>Alex Johnson</h4>
+                        <p>Minecraft Server Admin</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card animate-on-scroll">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"We've tried multiple hosting providers for our CS2 tournaments, but none compare to Syntracore. The performance is consistently excellent and the DDoS protection has saved us during critical matches."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar"></div>
+                    <div class="author-info">
+                        <h4>Sarah Williams</h4>
+                        <p>eSports Team Manager</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card animate-on-scroll">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"The scalability of Syntracore's services allowed our Rust server to grow from 50 to 500 players without any issues. The automatic backups and easy plugin management are game-changers!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar"></div>
+                    <div class="author-info">
+                        <h4>Michael Chen</h4>
+                        <p>Rust Community Leader</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Games</h3>
+                <ul>
+                    <li><a href="#">Minecraft</a></li>
+                    <li><a href="#">Counter-Strike 2</a></li>
+                    <li><a href="#">Rust</a></li>
+                    <li><a href="#">Valheim</a></li>
+                    <li><a href="#">View All Games</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <div class="contact-info">
+                    <p><i class="fas fa-map-marker-alt"></i> Location - India</p>
+                    <p><i class="fas fa-phone"></i> Phone No - Soon</p>
+                    <p><i class="fas fa-envelope"></i> Email - support@syntra.qzz.io</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Syntracore. All rights reserved. | Made With Love By LaavBee</p>
+        </div>
+    </footer>
+
+    <script>
+        // Snowflakes animation
+        function createSnowflakes() {
+            const snowflakesContainer = document.getElementById('snowflakes');
+            const snowflakeCount = 50;
+            
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                snowflake.innerHTML = '❄';
+                
+                // Random properties
+                const left = Math.random() * 100;
+                const animationDuration = 10 + Math.random() * 20;
+                const animationDelay = Math.random() * 20;
+                const fontSize = 10 + Math.random() * 20;
+                
+                snowflake.style.left = `${left}%`;
+                snowflake.style.animationDuration = `${animationDuration}s`;
+                snowflake.style.animationDelay = `${animationDelay}s`;
+                snowflake.style.fontSize = `${fontSize}px`;
+                
+                snowflakesContainer.appendChild(snowflake);
+            }
+        }
+
+        // Floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random properties
+                const left = Math.random() * 100;
+                const animationDuration = 10 + Math.random() * 20;
+                const animationDelay = Math.random() * 20;
+                const size = 2 + Math.random() * 4;
+                
+                particle.style.left = `${left}%`;
+                particle.style.animationDuration = `${animationDuration}s`;
+                particle.style.animationDelay = `${animationDelay}s`;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Scroll animation
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+
+        // Mobile menu toggle
+        function setupMobileMenu() {
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            const closeBtn = document.querySelector('.close-menu');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('active');
+            });
+            
+            closeBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+            
+            // Close menu when clicking on a link
+            const menuLinks = mobileMenu.querySelectorAll('a');
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                });
+            });
+        }
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            createSnowflakes();
+            createParticles();
+            setupMobileMenu();
+            
+            // Initial check for scroll animation
+            animateOnScroll();
+            
+            // Check for scroll animation on scroll
+            window.addEventListener('scroll', animateOnScroll);
+        });
+    </script>
+</body>
+</html>
